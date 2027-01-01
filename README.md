@@ -16,9 +16,16 @@ No subscription required to run the core. No model account required. Keep your w
 
 The tools will change. Your work should still be yours.
 
-Here's to the crazy ones. The curious, stubborn builders who would rather own what they make than depend on someone else's platform.
+Here's to the crazy ones. Dreamers welcome.
 
-*Per aspera ad astra.* Through hardship to the stars.
+**Own your struggles. Own your dreams.**
+
+*Per aspera ad astra.* Through difficulties to the stars.
+
+- **Through difficulties:** Record the failures as carefully as the wins. A missed step, a bad decision or a failed verification is evidence, not waste.
+- **To the stars:** Use that evidence to improve the next brief, rule or test. Verify the correction before trusting the agent again.
+
+That's the loop: fail, learn, verify, repeat. Reliability is earned, not assumed. The local reference records failed reviews and expired claims; operators turn those records into reviewed improvements. It does not automatically retrain a model.
 
 [Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md) · [Operating framework](docs/framework.md) · [Framework PDF](docs/sleepy-hollow-framework.pdf) · [Changelog](CHANGELOG.md)
 
