@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 325" role="img" aria-labelledby="title desc">
+<title id="title">Sleepy Hollow task lifecycle</title><desc id="desc">Define, ready after approval if required, claim, submit, independently verify. Expired or failed tasks are held for reconciliation and renewed approval if required.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6d746b"/></marker></defs>
+<rect width="1000" height="325" rx="12" fill="#f1f0e9"/>
+<g font-family="system-ui,-apple-system,sans-serif" font-weight="600" fill="#20271f" font-size="18">
+<text x="35" y="37" font-size="13" letter-spacing="2" fill="#5c665a">TASK LIFECYCLE</text>
+<rect x="34" y="77" width="155" height="70" rx="7" fill="#fff" stroke="#b9bdb3"/><text x="50" y="105">01 / Define</text><text x="50" y="128" font-size="13" font-weight="400">Outcome + owner</text>
+<rect x="229" y="77" width="155" height="70" rx="7" fill="#fff" stroke="#b9bdb3"/><text x="245" y="105">02 / Ready</text><text x="245" y="128" font-size="13" font-weight="400">Approval if needed</text>
+<rect x="424" y="77" width="155" height="70" rx="7" fill="#fff" stroke="#b9bdb3"/><text x="440" y="105">03 / Claim</text><text x="440" y="128" font-size="13" font-weight="400">Bounded lease</text>
+<rect x="619" y="77" width="155" height="70" rx="7" fill="#fff" stroke="#b9bdb3"/><text x="635" y="105">04 / Submit</text><text x="635" y="128" font-size="13" font-weight="400">Receipt + result</text>
+<rect x="814" y="77" width="152" height="70" rx="7" fill="#273b2d"/><text x="830" y="105" fill="#fff">05 / Verify</text><text x="830" y="128" font-size="13" font-weight="400" fill="#e1e9db">Separate reviewer</text>
+<rect x="391" y="225" width="252" height="68" rx="7" fill="#dfc2a1" stroke="#b38965"/><text x="408" y="252">Hold and reconcile</text><text x="408" y="274" font-size="13" font-weight="400">No automatic retry</text>
+<g fill="none" stroke="#6d746b" stroke-width="1.8" marker-end="url(#arrow)"><path d="M189 112h32"/><path d="M384 112h32"/><path d="M579 112h32"/><path d="M774 112h32"/><path d="M501 147v70"/><path d="M889 147v40H620v30"/><path d="M391 258H307V155"/></g>
+<text x="518" y="178" font-size="12" font-weight="400">Expired</text><text x="740" y="180" font-size="12" font-weight="400">Review failed</text><text x="188" y="247" font-size="12" font-weight="400">Resume only after</text><text x="188" y="263" font-size="12" font-weight="400">reconciliation</text></g>
+</svg>

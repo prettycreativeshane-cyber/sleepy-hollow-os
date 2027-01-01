@@ -1,56 +1,75 @@
+<picture>
+  <img src="docs/assets/sleepy-hollow.svg" alt="Sleepy Hollow OS — a local operating framework for AI work" width="100%">
+</picture>
+
 # Sleepy Hollow OS
-**Operate AI like a team. Keep your knowledge. Demand receipts.**
 
-A local-first, provider-neutral reference operating system for humans directing AI agents. It turns an outcome into a task with one owner, records risk and approvals, accepts a dated evidence receipt, and separates an agent's claimed result from independent verification. It includes lightweight retrieval, portable dataset export, failure holds, and opt-in work timers.
+**A local-first operating framework for people who direct AI agents.**
 
-This is a clean-room public reference implementation, not a copy of anyone's real operating workspace. It uses fictional examples. It does not start cloud agents, read your email, send messages, book appointments, alter external apps, deploy code, or collect telemetry. There is no API account required; the CLI has no network code. Build on it with your own tools and explicitly authorized access.
+AI can do work. Keeping track of who is doing it, what they are allowed to do, and whether the result actually happened is a different problem.
 
-## Start here
-Requires Python 3.11+; no runtime dependencies. From the repository root:
+Sleepy Hollow gives that work a small, portable record. Start with an outcome, assign an owner, record approval when needed, and require evidence before marking the job complete. Keep the knowledge you build along the way in your own workspace, rather than in one model's chat history.
+
+[Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md) · [Operating framework](docs/framework.md) · [Framework PDF](docs/sleepy-hollow-framework.pdf) · [Changelog](CHANGELOG.md)
+
+`Python 3.11+` · `SQLite` · `MIT` · No runtime dependencies
+
+## How it works
+
+![Workflow: define, assign, approve if needed, execute, verify; failed or expired tasks are held for reconciliation.](docs/assets/workflow.svg)
+
+The operator and agents can use any AI service, or none at all. This reference implementation does not launch agents or call their APIs. It records and validates the handoff around the work.
+
+| You need to… | Sleepy Hollow records… |
+| --- | --- |
+| Delegate one task | Owner, allowed scope, acceptance test and bounded claim |
+| Control consequential actions | Explicit approval and a hold if the claim expires |
+| Know what actually happened | Evidence file, SHA-256 hash and a separate review decision |
+| Reuse what you learned | Dated facts, source and classification |
+| Build a dataset | Reviewed, explicitly shareable training or evaluation records |
+| Measure your workflow | Opt-in human and agent timers, elapsed and overlap-adjusted totals |
+
+## Try it in a minute
+
+Requires Python 3.11 or newer. Clone the repository, then initialize a fictional workspace. No account or API key is required.
+
 ```sh
-python -m sleepy_hollow -w workspaces/demo init --name "Fictional Studio"
-python -m sleepy_hollow -w workspaces/demo task-add "Check a fictional inquiry handoff" --owner builder --risk draft --acceptance "One redacted receipt, independently checked."
-python -m sleepy_hollow -w workspaces/demo tasks
+git clone https://github.com/prettycreativeshane-cyber/sleepy-hollow-os.git
+cd sleepy-hollow-os
+python3 -m sleepy_hollow -w workspaces/demo init --name "Fictional Studio"
+python3 -m sleepy_hollow -w workspaces/demo task-add "Draft a reply to a fictional inquiry" --owner builder --risk draft --acceptance "A draft reply saved locally; no message sent."
+python3 -m sleepy_hollow -w workspaces/demo tasks
 ```
-Copy the generated task ID (called `TASK_ID` below).
+
+Copy the task ID returned by the CLI. Follow the [complete walkthrough](docs/quickstart.md) to claim the task, save an evidence receipt, verify its result, and export a fictional dataset.
+
+The [framework PDF](docs/sleepy-hollow-framework.pdf) also works independently of the software. Read it with your chosen AI as reference material, or use it on paper.
+
+## What's inside
+
+```text
+sleepy_hollow/   Local CLI and SQLite ledger
+tests/           Automated checks with temporary, fictional workspaces
+docs/            Operating framework, architecture and security model
+examples/        Fictional intake handoff exercise
+```
+
+Run the test suite at the repository root:
+
 ```sh
-python -m sleepy_hollow -w workspaces/demo handoff TASK_ID
-python -m sleepy_hollow -w workspaces/demo claim TASK_ID builder --minutes 30
-printf '%s\n' 'Fictional exercise: one inquiry reached the fictional queue; no message sent.' > workspaces/demo/evidence/result.md
-python -m sleepy_hollow -w workspaces/demo finish TASK_ID builder evidence/result.md "One simulated receipt"
-python -m sleepy_hollow -w workspaces/demo verify TASK_ID reviewer "Checked the simulated receipt against its acceptance test" --decision pass
-python -m sleepy_hollow -w workspaces/demo status
+python3 -m unittest discover -s tests -v
 ```
-You can also use `python -m sleepy_hollow --help`. Every command takes `-w WORKSPACE` before the command. In a real workflow, the reviewer checks the actual source rather than trusting a worker's prose. The example is synthetic and doesn't represent a real delivered customer result.
 
-## Knowledge that belongs to you
-```sh
-python -m sleepy_hollow -w workspaces/demo knowledge-add "Fictional booking policy" "Ask for a date and confirm a booking only after the source confirms it." --source "Fictional exercise" --observed 2027-01-01 --classification private
-python -m sleepy_hollow -w workspaces/demo search booking --include-private
-```
-Keyword retrieval returns source/date/classification. It is a small local reference library, not vector search or model inference. Bring only relevant, non-sensitive excerpts to an AI you choose; review every output. Keep private notes separate from intentionally shareable training or evaluation examples.
+## Status and boundaries
 
-```sh
-python -m sleepy_hollow -w workspaces/demo knowledge-add "Fictional example" "Task accepted, then verified by a second reviewer." --source "Synthetic example" --observed 2027-01-01 --classification shareable --purpose training
-python -m sleepy_hollow -w workspaces/demo dataset-export --purpose training --reviewed-for-export
-```
-Training and evaluation exports are separate and local. The explicit shareable label and reviewed-for-export flag are owner declarations, not an automated privacy guarantee. Inspect every record, confirm rights/consent, and never include actual customer/staff data, secrets or unlicensed content. Withdrawing a record prevents future exports; prior exports remain under owner control. See [Operating framework](docs/framework.md) or [download the portable framework PDF](docs/sleepy-hollow-framework.pdf).
+This is an early reference implementation, not a production-ready agent runtime. It has a local CLI, task state machine, approval records, evidence checks, basic keyword retrieval and local dataset export. Provider adapters, authenticated identities, encrypted storage, cloud scheduling, semantic retrieval and team hosting are not implemented.
 
-## Human oversight
-- High-risk tasks (external, money, access, destructive) remain approval_required until the human records exact approval; the CLI does **not** authenticate identity or enforce another provider's actions.
-- One assigned owner can claim a task for a bounded lease. An expired task is blocked, not retried. Reconcile any earlier effects before resuming; a high-risk resume needs renewed approval.
-- Finishing a task does not equal verified completion. Evidence is hashed and rechecked. Reviewer identity is a local label, not authentication. Independent review is a human process; test and real outcomes must be marked honestly.
-- SQLite event records are append-only through the application; a local administrator can still alter files. Not a tamper-proof audit system or substitute for organizational security controls. Separate workspaces, least privilege and restricted backups are your responsibility.
-- `session-start` and `session-end` provide voluntary human/agent timers. Elapsed hours include waiting/idle if left open; union duration deduplicates overlap, not compute or billing.
+Task approval and reviewer identities are local records, not enforcement of external provider permissions. The application prevents ordinary updates and deletes of its event records; it is not a tamper-proof ledger. Protect your computer and review data before sharing. See the [security model](docs/security.md).
 
-## Run tests
-```sh
-python -m unittest discover -s tests -v
-```
-The tests use temporary fictional workspaces. No live webhooks, APIs, payments or external sends.
+The public code was written as a clean-room implementation. It contains no production workspaces, client records or credentials. Every example is fictional.
 
-## What this release includes
-Core workspace, roles/operating rules, task state machine, approval record, lease and recovery gate, evidence hash/readback, append-only application events, keyword retrieval and class/purpose-separated JSONL export, manual human/agent time ledger. Provider connectors, genuine identity/RBAC, cloud schedules, cross-device sync, AI-powered retrieval and enterprise hosting are intentionally not included. Implement adapters under your own authority; task records alone do not authorize a provider action. A paid guidance course can teach the method without requiring you to upload your data.
+## Participate
 
-## License
-See LICENSE. No private workspace, credentials, client material, or vendor proprietary code is included.
+Read [the contribution guide](CONTRIBUTING.md), open an issue for a reproducible problem, or propose an improvement. Early priorities are reliable adapters, documented interoperability and stronger evidence checks, not adding features for their own sake.
+
+Licensed under the [MIT License](LICENSE).

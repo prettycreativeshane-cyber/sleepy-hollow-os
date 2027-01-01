@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 265" role="img" aria-labelledby="title desc">
+<title id="title">Sleepy Hollow OS</title><desc id="desc">A restrained typographic wordmark on charcoal with a copper geometric path symbol.</desc>
+<rect width="1040" height="265" rx="12" fill="#171b19"/>
+<path d="M77 69h96v32h-64v31h64v64H77v-32h64v-1h-64z" fill="#c39a70"/>
+<path d="M77 132h64v31H77z" fill="#171b19"/>
+<path d="M186 68v128" stroke="#565e55" stroke-width="1"/>
+<g font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif">
+<text x="221" y="99" fill="#c39a70" font-size="15" letter-spacing="3.3">LOCAL-FIRST / OPEN SOURCE</text>
+<text x="216" y="163" fill="#f2f0e8" font-size="59" letter-spacing="-2.4" font-weight="650">Sleepy Hollow OS</text>
+<text x="220" y="202" fill="#b7bdb5" font-size="21">The operating layer for accountable AI work.</text>
+</g>
+</svg>
