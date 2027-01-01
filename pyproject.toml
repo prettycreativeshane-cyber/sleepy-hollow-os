@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sleepy-hollow-os"
-version = "0.2.0"
+version = "0.2.1"
 description = "A local-first, model-neutral operating system for accountable AI work"
 readme = "README.md"
 license = {file = "LICENSE"}

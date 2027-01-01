@@ -24,6 +24,10 @@ python -m sleepy_hollow -w workspaces/demo status
 ```
 You can also use `python -m sleepy_hollow --help`. Every command takes `-w WORKSPACE` before the command. In a real workflow, the reviewer checks the actual source rather than trusting a worker's prose. The example is synthetic and doesn't represent a real delivered customer result.
 
+## Switch assistants without losing work
+
+Every workspace has `agents/CLOUD_AGENT_HANDOFF.md` and `templates/handoff.md`. Copy the instruction into each authorized assistant, and require a local save receipt or an explicit pending handoff at task close. See [the guide](cloud-agents.md). Cloud chats do not gain local filesystem access from the prompt.
+
 ## Knowledge that belongs to you
 ```sh
 python -m sleepy_hollow -w workspaces/demo knowledge-add "Fictional booking policy" "Ask for a date and confirm a booking only after the source confirms it." --source "Fictional exercise" --observed 2027-01-01 --classification private

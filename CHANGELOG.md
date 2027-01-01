@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 — 2027-01-01
+
+- Add copy-ready cloud agent handoff instructions and a portable handoff template to every workspace.
+- Explain authorized local save/readback, cloud-only pending handoff, reviewed import and cross-agent continuity. Existing custom guidance remains untouched.
+- No automatic conversation harvesting, remote folder sync, or new provider access.
+
 ## 0.2.0 — 2027-01-01
 
 - Workspace initialization now creates a practical operating layout and editable starter templates with role cards, project areas, handoffs, knowledge, receipts, failure records and separated dataset staging.

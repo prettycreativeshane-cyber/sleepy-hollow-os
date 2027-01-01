@@ -42,6 +42,23 @@ class WorkspaceLayout(unittest.TestCase):
             self.assertTrue((self.root / path).is_file(), path)
         self.assertIn("!.gitignore", (self.root / ".gitignore").read_text())
 
+    def test_cloud_agent_handoff_guidance_is_generated_and_additive(self):
+        self.init()
+        guide = self.root / "agents/CLOUD_AGENT_HANDOFF.md"
+        template = self.root / "templates/handoff.md"
+        for phrase in ("handoffs/inbox", "not saved locally", "read back", "one accountable owner"):
+            self.assertIn(phrase, guide.read_text())
+        self.assertIn("Unresolved effects", template.read_text())
+        existing = "Owner-customized instructions; keep exactly."
+        (self.root / "AGENTS.md").write_text(existing)
+        guide.unlink()
+        template.unlink()
+        result = self.run_cli("workspace-setup")
+        self.assertIn("agents/CLOUD_AGENT_HANDOFF.md", result["created"])
+        self.assertIn("templates/handoff.md", result["created"])
+        self.assertEqual((self.root / "AGENTS.md").read_text(), existing)
+        self.assertEqual(self.run_cli("workspace-setup")["created"], [])
+
     def test_check_detects_missing_template(self):
         self.init()
         (self.root / "templates/task.md").unlink()

@@ -40,7 +40,7 @@ tasks, evidence receipts, failures, decisions, SOPs and knowledge records. Its
 ## Use it with the AI you choose
 
 Give an authorized assistant only the relevant role card, project brief, scoped
-context and acceptance test. Ask the assistant to return a redacted receipt and
+context and acceptance test. Follow [the cloud agent handoff guide](cloud-agents.md) to keep decisions, failures and next actions on your own machine. Ask the assistant to return a redacted receipt and
 note uncertainty. Have a different reviewer check the result. Record a verified
 decision in the project context and ledger; reuse it in the next model.
 

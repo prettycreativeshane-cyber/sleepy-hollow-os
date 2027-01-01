@@ -27,7 +27,7 @@ Here's to the crazy ones. Dreamers welcome.
 
 That's the loop: fail, learn, verify, repeat. Reliability is earned, not assumed. The local reference records failed reviews and expired claims; operators turn those records into reviewed improvements. It does not automatically retrain a model.
 
-[Quickstart](docs/quickstart.md) · [Workspace layout](docs/workspace.md) · [Architecture](docs/architecture.md) · [Operating framework](docs/framework.md) · [Framework PDF](docs/sleepy-hollow-framework.pdf) · [Changelog](CHANGELOG.md)
+[Quickstart](docs/quickstart.md) · [Workspace layout](docs/workspace.md) · [Cloud agent handoffs](docs/cloud-agents.md) · [Architecture](docs/architecture.md) · [Operating framework](docs/framework.md) · [Framework PDF](docs/sleepy-hollow-framework.pdf) · [Changelog](CHANGELOG.md)
 
 `Python 3.11+` · `SQLite` · `MIT` · No runtime dependencies
 
@@ -60,6 +60,8 @@ python3 -m sleepy_hollow -w workspaces/demo tasks
 ```
 
 Copy the task ID returned by the CLI. Follow the [complete walkthrough](docs/quickstart.md) to claim the task, save an evidence receipt, verify its result, and export a fictional dataset.
+
+**Switching agents?** Read [Keep your AI work when you switch providers](docs/cloud-agents.md). Every new workspace includes a copy-ready agent instruction and handoff template: save verified local evidence or explicitly mark the handoff pending if the cloud assistant has no local access.
 
 The [framework PDF](docs/sleepy-hollow-framework.pdf) also works independently of the software. Read it with your chosen AI as reference material, or use it on paper.
 
