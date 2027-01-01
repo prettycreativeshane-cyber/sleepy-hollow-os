@@ -1,12 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 265" role="img" aria-labelledby="title desc">
-<title id="title">Sleepy Hollow OS</title><desc id="desc">A restrained typographic wordmark on charcoal with a copper geometric path symbol.</desc>
-<rect width="1040" height="265" rx="12" fill="#171b19"/>
-<path d="M77 69h96v32h-64v31h64v64H77v-32h64v-1h-64z" fill="#c39a70"/>
-<path d="M77 132h64v31H77z" fill="#171b19"/>
-<path d="M186 68v128" stroke="#565e55" stroke-width="1"/>
-<g font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif">
-<text x="221" y="99" fill="#c39a70" font-size="15" letter-spacing="3.3">LOCAL-FIRST / OPEN SOURCE</text>
-<text x="216" y="163" fill="#f2f0e8" font-size="59" letter-spacing="-2.4" font-weight="650">Sleepy Hollow OS</text>
-<text x="220" y="202" fill="#b7bdb5" font-size="21">The operating layer for accountable AI work.</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 338" role="img" aria-labelledby="title description">
+  <title id="title">Sleepy Hollow OS</title>
+  <desc id="description">Black aerospace-inspired banner with an angular SH monogram, white wordmark and cyan orbital trajectory.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="338" rx="4"/></clipPath>
+    <linearGradient id="horizon" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#131820" stop-opacity="0"/>
+      <stop offset=".62" stop-color="#182631" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#0b1017" stop-opacity=".9"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="338" fill="#080a0c"/>
+    <rect width="1200" height="338" fill="url(#horizon)"/>
+    <!-- Flight-path geometry. A line leaving a closed system, not a decorative circuit board. -->
+    <g fill="none" stroke="#35424d" stroke-width="1" opacity=".64">
+      <circle cx="1092" cy="224" r="249"/>
+      <circle cx="1092" cy="224" r="198"/>
+      <circle cx="1092" cy="224" r="150"/>
+      <path d="M1092 -27v390M843 224h390" stroke-dasharray="3 9"/>
+      <path d="M916 48l352 352M916 400l352-352" opacity=".45"/>
+    </g>
+    <g fill="none" stroke="#a6bfcc" stroke-width="1.2">
+      <path d="M821 338C908 203 989 84 1200 35" opacity=".34"/>
+      <path d="M905 338C996 217 1099 167 1200 159" opacity=".73"/>
+    </g>
+    <path d="M921 315C999 209 1091 169 1170 161" fill="none" stroke="#79ddf2" stroke-width="2"/>
+    <circle cx="1170" cy="161" r="4" fill="#79ddf2"/>
+    <circle cx="1170" cy="161" r="10" fill="none" stroke="#79ddf2" opacity=".36"/>
+    <path d="M36 27H1164M36 311H1164" stroke="#2e343a" stroke-width="1"/>
+    <path d="M36 19v16M1164 19v16M36 303v16M1164 303v16" stroke="#59656d" stroke-width="1"/>
+    <!-- Ownable monogram: two opposing angular tracks joined at the center. -->
+    <g transform="translate(65 87)">
+      <path d="M0 36L35 0H144L117 27H47L27 47H102L74 75H0Z" fill="#f4f7f8"/>
+      <path d="M151 0H177V151H151V90H97L71 116V151H45V107L88 64H151Z" fill="#f4f7f8"/>
+      <path d="M0 91H26L0 117Z" fill="#79ddf2"/>
+    </g>
+    <path d="M269 77v184" stroke="#353d43" stroke-width="1"/>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <text x="305" y="102" fill="#79ddf2" font-size="15" font-weight="700" letter-spacing="3.1">LOCAL-FIRST   /   OPEN SOURCE</text>
+      <text x="302" y="168" fill="#f5f7f8" font-size="55" letter-spacing="1.8" font-weight="700">SLEEPY HOLLOW</text>
+      <text x="304" y="219" fill="#f5f7f8" font-size="45" letter-spacing="5" font-weight="400">OS</text>
+      <path d="M400 206H527" stroke="#6d828e" stroke-width="1"/>
+      <text x="304" y="260" fill="#a3adb5" font-size="19" font-weight="400" letter-spacing=".3">The operating layer for accountable AI work.</text>
+      <text x="1050" y="300" fill="#8496a0" font-family="Menlo, Consolas, monospace" font-size="11" letter-spacing="1.5">REF / 001</text>
+    </g>
+  </g>
 </svg>
