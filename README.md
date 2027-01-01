@@ -16,6 +16,10 @@ No subscription required to run the core. No model account required. Keep your w
 
 The tools will change. Your work should still be yours.
 
+Here's to the crazy ones. The curious, stubborn builders who would rather own what they make than depend on someone else's platform.
+
+*Per aspera ad astra.* Through hardship to the stars.
+
 [Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md) · [Operating framework](docs/framework.md) · [Framework PDF](docs/sleepy-hollow-framework.pdf) · [Changelog](CHANGELOG.md)
 
 `Python 3.11+` · `SQLite` · `MIT` · No runtime dependencies
