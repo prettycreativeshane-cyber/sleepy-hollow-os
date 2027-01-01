@@ -4,11 +4,17 @@
 
 # Sleepy Hollow OS
 
-**A local-first operating framework for people who direct AI agents.**
+## OWN YOUR WORK. BREAK THE LOCK-IN.
 
-AI can do work. Keeping track of who is doing it, what they are allowed to do, and whether the result actually happened is a different problem.
+**Build a system that compounds and travels with you.**
 
-Sleepy Hollow gives that work a small, portable record. Start with an outcome, assign an owner, record approval when needed, and require evidence before marking the job complete. Keep the knowledge you build along the way in your own workspace, rather than in one model's chat history.
+Use whatever AI works for you. Change models when something better comes along. Every useful lesson, decision and repeatable workflow you save is an investment in your own system, not a single provider. That investment should travel with you.
+
+**Sleepy Hollow OS is a local-first operating framework for people who direct AI agents.** It gives the work a home outside any one provider: a task, an owner, an approval when needed, and a receipt you can check.
+
+No subscription required to run the core. No model account required. Keep your workspace on your own machine, and share only the context you choose with the tools you use. The CLI does not send your records anywhere. External AI services have their own data-handling rules.
+
+The tools will change. Your work should still be yours.
 
 [Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md) · [Operating framework](docs/framework.md) · [Framework PDF](docs/sleepy-hollow-framework.pdf) · [Changelog](CHANGELOG.md)
 
