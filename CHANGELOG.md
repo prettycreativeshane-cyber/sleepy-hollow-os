@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 — 2027-01-01
+
+- Workspace initialization now creates a practical operating layout and editable starter templates with role cards, project areas, handoffs, knowledge, receipts, failure records and separated dataset staging.
+- Add project-init, project-list, workspace-check and an additive workspace-setup for existing installations. Existing content is never overwritten.
+- Reject unsafe project IDs, incompatible paths and symlinked layout targets. Refuse to recreate a missing task ledger.
+- Document the generated structure and Per Aspera failure-learning template; add ten focused tests covering the command interface and upgrade safety.
+
+No new provider connections, task dispatch, telemetry or automatic data ingestion. All existing local task and dataset commands remain in place.
+
 ## 0.1.0 — 2027-01-01
 
 First clean-room public reference release.

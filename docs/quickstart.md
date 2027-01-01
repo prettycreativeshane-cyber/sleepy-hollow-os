@@ -8,6 +8,8 @@ This is a clean-room public reference implementation, not a copy of anyone's rea
 Requires Python 3.11+; no runtime dependencies. From the repository root:
 ```sh
 python -m sleepy_hollow -w workspaces/demo init --name "Fictional Studio"
+python -m sleepy_hollow -w workspaces/demo project-init first-project --name "Fictional Project"
+python -m sleepy_hollow -w workspaces/demo workspace-check
 python -m sleepy_hollow -w workspaces/demo task-add "Check a fictional inquiry handoff" --owner builder --risk draft --acceptance "One redacted receipt, independently checked."
 python -m sleepy_hollow -w workspaces/demo tasks
 ```

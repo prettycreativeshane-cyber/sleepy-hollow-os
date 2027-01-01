@@ -7,7 +7,7 @@ Sleepy Hollow is a reference implementation of the operator's control loop. It d
 | Component | Responsibility | Source |
 | --- | --- | --- |
 | CLI | Parse explicit operator commands; return JSON or a held error | [cli.py](../sleepy_hollow/cli.py) |
-| Local workspace | Marker, ledger, roles, rules, handoffs, evidence and exports | `init` |
+| Local workspace | Creates private layout, portable roles, rules, project workbenches and templates; additive upgrades | [workspace.py](../sleepy_hollow/workspace.py) |
 | Task ledger | Transactional state changes, ownership, approval, lease, result and review | `task` and `event` tables |
 | Knowledge library | Source, observation date, classification, purpose, withdrawal and keyword retrieval | `knowledge` table |
 | Timer ledger | Voluntary human and agent sessions with elapsed and interval-union totals | `session` table |

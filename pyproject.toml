@@ -4,10 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sleepy-hollow-os"
-version = "0.1.0"
+version = "0.2.0"
 description = "A local-first, model-neutral operating system for accountable AI work"
+readme = "README.md"
+license = {file = "LICENSE"}
 requires-python = ">=3.11"
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/prettycreativeshane-cyber/sleepy-hollow-os"
+Documentation = "https://github.com/prettycreativeshane-cyber/sleepy-hollow-os/tree/main/docs"
+Issues = "https://github.com/prettycreativeshane-cyber/sleepy-hollow-os/issues"
 
 [project.scripts]
 sleepy-hollow = "sleepy_hollow.cli:main"

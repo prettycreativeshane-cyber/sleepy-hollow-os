@@ -27,7 +27,7 @@ Here's to the crazy ones. Dreamers welcome.
 
 That's the loop: fail, learn, verify, repeat. Reliability is earned, not assumed. The local reference records failed reviews and expired claims; operators turn those records into reviewed improvements. It does not automatically retrain a model.
 
-[Quickstart](docs/quickstart.md) · [Architecture](docs/architecture.md) · [Operating framework](docs/framework.md) · [Framework PDF](docs/sleepy-hollow-framework.pdf) · [Changelog](CHANGELOG.md)
+[Quickstart](docs/quickstart.md) · [Workspace layout](docs/workspace.md) · [Architecture](docs/architecture.md) · [Operating framework](docs/framework.md) · [Framework PDF](docs/sleepy-hollow-framework.pdf) · [Changelog](CHANGELOG.md)
 
 `Python 3.11+` · `SQLite` · `MIT` · No runtime dependencies
 
@@ -54,6 +54,7 @@ Requires Python 3.11 or newer. Clone the repository, then initialize a fictional
 git clone https://github.com/prettycreativeshane-cyber/sleepy-hollow-os.git
 cd sleepy-hollow-os
 python3 -m sleepy_hollow -w workspaces/demo init --name "Fictional Studio"
+python3 -m sleepy_hollow -w workspaces/demo project-init first-project --name "Fictional Project"
 python3 -m sleepy_hollow -w workspaces/demo task-add "Draft a reply to a fictional inquiry" --owner builder --risk draft --acceptance "A draft reply saved locally; no message sent."
 python3 -m sleepy_hollow -w workspaces/demo tasks
 ```
@@ -61,6 +62,42 @@ python3 -m sleepy_hollow -w workspaces/demo tasks
 Copy the task ID returned by the CLI. Follow the [complete walkthrough](docs/quickstart.md) to claim the task, save an evidence receipt, verify its result, and export a fictional dataset.
 
 The [framework PDF](docs/sleepy-hollow-framework.pdf) also works independently of the software. Read it with your chosen AI as reference material, or use it on paper.
+
+## Your own operating workspace
+
+A single command builds the folder and document structure. Leave this workspace
+on your own computer and use the same context with the AI tools you choose.
+
+```text
+workspaces/demo/
+├── START_HERE.md           First steps
+├── AGENTS.md               Portable agent instructions
+├── OPERATING_RULES.md      Operator boundaries
+├── ROLES.md                Team responsibilities
+├── ledger.sqlite3          Tasks, facts, events and timers
+├── agents/roles/           Five role cards
+├── projects/first-project/ Project brief, context, SOPs, files and receipts
+├── operations/             SOPs, schedules and checklists
+├── inbox/                  Unprocessed requests
+├── knowledge/              Owner-controlled source documents
+├── handoffs/               Inbox and outbox
+├── evidence/               Evidence linked to tasks
+├── receipts/               Operational receipts
+├── failures/               Per Aspera learning records
+├── datasets/               Separate training and evaluation staging
+├── exports/                Reviewed local JSONL exports
+├── archive/
+└── templates/              Reusable briefs, decisions, failures and SOPs
+```
+
+Upgrade an existing Sleepy Hollow workspace without replacing its notes or ledger:
+```sh
+python3 -m sleepy_hollow -w workspaces/demo workspace-setup
+python3 -m sleepy_hollow -w workspaces/demo workspace-check
+```
+
+See [the workspace guide](docs/workspace.md) for how to use the folders and
+what does and does not get indexed automatically.
 
 ## What's inside
 
